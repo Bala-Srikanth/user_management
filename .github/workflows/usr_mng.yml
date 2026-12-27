@@ -1,5 +1,5 @@
 ---
-name: Ansible User Management CI-CD
+name: Ansible User Management 
 
 on:
   push:
@@ -33,10 +33,10 @@ jobs:
         run: yamllint .
 
       - name: Ansible Syntax Check
-        run: ansible-playbook --syntax-check play1.yml
+        run: ansible-playbook --syntax-check playbooks/ay1.yml
 
       - name: Ansible Lint
-        run: ansible-lint play1.yml
+        run: ansible-lint playbooks/play1.yml
 
   deploy:
     name: Trigger AWX User Management Deployment
