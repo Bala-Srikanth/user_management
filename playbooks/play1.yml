@@ -1,0 +1,26 @@
+---
+- name: Create multiple users on remote servers
+  hosts: remote
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - vars/users.yml
+
+  tasks:
+
+    - name: Create groups
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+        state: present
+      loop: "{{ users }}"
+
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        comment: "{{ item.comment }}"
+        shell: "{{ item.shell }}"
+        group: "{{ item.group }}"
+        create_home: true
+        state: present
+      loop: "{{ users }}"

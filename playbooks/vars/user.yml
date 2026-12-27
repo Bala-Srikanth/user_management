@@ -1,0 +1,27 @@
+---
+users:
+  - name: sachin
+    comment: "Developer"
+    shell: /bin/bash
+    group: developers
+
+  - name: rahul
+    comment: "Administrator"
+    shell: /bin/bash
+    group: admins
+
+  - name: virat
+    comment: "Tester"
+    shell: /bin/bash
+    group: testers
+
+  - name: dhoni
+    comment: "Engineer"
+    shell: /bin/bash
+    group: engineers
+
+  - name: rohit
+    comment: "Operator"
+    shell: /bin/bash
+    group: operators
+
