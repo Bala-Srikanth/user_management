@@ -1,5 +1,5 @@
 ---
-name: Ansible User Management 
+name: Ansible User Management
 
 on:
   push:
@@ -10,7 +10,6 @@ on:
       - main
 
 jobs:
-
   validate:
     name: Validate Ansible Code
     runs-on: ubuntu-latest
@@ -33,7 +32,7 @@ jobs:
         run: yamllint .
 
       - name: Ansible Syntax Check
-        run: ansible-playbook --syntax-check playbooks/ay1.yml
+        run: ansible-playbook --syntax-check playbooks/play1.yml
 
       - name: Ansible Lint
         run: ansible-lint playbooks/play1.yml
