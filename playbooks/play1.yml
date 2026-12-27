@@ -1,6 +1,6 @@
 ---
 - name: Create multiple users on remote servers
-  hosts: remote
+  hosts: naveen
   become: true
   gather_facts: false
 
