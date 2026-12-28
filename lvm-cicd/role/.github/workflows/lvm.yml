@@ -30,16 +30,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install ansible-core ansible-lint yamllint
-          ansible-galaxy collection install -r requirements.yml
+          ansible-galaxy collection install -r collections/requirements.yml
 
       - name: YAML Lint
         run: yamllint .
 
       - name: Ansible Syntax Check
-        run: ansible-playbook --syntax-check playbooks/lvm.yml
+        run: ansible-playbook --syntax-check roles/lvm/tests/test.yml
 
       - name: Ansible Lint
-        run: ansible-lint playbooks/lvm.yml
+        run: ansible-lint roles/lvm/tests/test.yml
 
   deploy:
     name: Deploy LVM Through AWX
