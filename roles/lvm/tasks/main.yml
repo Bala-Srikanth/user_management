@@ -40,4 +40,3 @@
     src: "/dev/{{ lvm_vg_name }}/{{ lvm_lv_name }}"
     fstype: "{{ lvm_filesystem }}"
     state: mounted
-
