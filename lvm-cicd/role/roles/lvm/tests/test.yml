@@ -1,7 +1,0 @@
-#SPDX-License-Identifier: MIT-0
----
-- hosts: naveen
-  remote_user: ansible
-  become: true  
-  roles:
-    - role/lvm

@@ -1,9 +1,0 @@
----
-- name: Configure LVM using Ansible Role
-  hosts: naveen
-  become: true
-  gather_facts: true
-
-  roles:
-    - lvm
-
