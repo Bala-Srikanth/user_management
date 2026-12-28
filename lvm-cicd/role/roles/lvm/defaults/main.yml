@@ -2,7 +2,6 @@
 ---
 # defaults file for role/smb
 lvm_pvs:
-  - /dev/sdb
   - /dev/sdc
 
 lvm_vg: ansivg
@@ -13,7 +12,7 @@ lvm_lv_size: 250m
 
 lvm_filesystem: xfs
 
-lvm_mount_point: /data/lvm
+lvm_mount_point: /data
 
 lvm_mount_options: defaults
 
