@@ -1,0 +1,56 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for role/lvm
+---
+- name: Install LVM packages
+  ansible.builtin.package:
+    name: "{{ lvm_package }}"
+    state: present
+
+- name: Verify physical disks exist
+  ansible.builtin.command:
+    cmd: "lsblk -dn -o NAME {{ item }}"
+  loop: "{{ lvm_pvs }}"
+  changed_when: false
+
+- name: Create physical volumes and volume group
+  community.general.lvg:
+    vg: "{{ lvm_vg }}"
+    pvs: "{{ lvm_pvs }}"
+    state: present
+
+- name: Create logical volume
+  community.general.lvol:
+    vg: "{{ lvm_vg }}"
+    lv: "{{ lvm_lv }}"
+    size: "{{ lvm_lv_size }}"
+    state: present
+
+- name: Create XFS filesystem
+  community.general.filesystem:
+    fstype: "{{ lvm_filesystem }}"
+    dev: "/dev/{{ lvm_vg }}/{{ lvm_lv }}"
+
+- name: Create mount directory
+  ansible.builtin.file:
+    path: "{{ lvm_mount_point }}"
+    state: directory
+    mode: '0755'
+
+- name: Mount logical volume permanently
+  ansible.posix.mount:
+    path: "{{ lvm_mount_point }}"
+    src: "/dev/{{ lvm_vg }}/{{ lvm_lv }}"
+    fstype: "{{ lvm_filesystem }}"
+    opts: "{{ lvm_mount_options }}"
+    state: mounted
+
+- name: Verify LVM mount
+  ansible.builtin.command:
+    cmd: "df -h {{ lvm_mount_point }}"
+  register: lvm_mount_output
+  changed_when: false
+
+- name: Display LVM information
+  ansible.builtin.debug:
+    var: lvm_mount_output.stdout
