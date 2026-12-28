@@ -4,9 +4,9 @@
 lvm_pvs:
   - /dev/sdc
 
-lvm_vg: ansivg
+lvm_vg: ansi-vg
 
-lvm_lv: ansilv
+lvm_lv: ansi-lv
 
 lvm_lv_size: 250m
 
