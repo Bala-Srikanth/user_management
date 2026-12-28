@@ -24,4 +24,3 @@ users:
     comment: "Operator"
     shell: /bin/bash
     group: operators
-
