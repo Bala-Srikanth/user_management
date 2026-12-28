@@ -1,0 +1,8 @@
+---
+- name: LVM Management on Naveen Server
+  hosts: lvm_servers
+  become: true
+
+  roles:
+    - lvm
+
